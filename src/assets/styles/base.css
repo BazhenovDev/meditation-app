@@ -1,0 +1,27 @@
+@import "fonts.css";
+
+:root {
+  --primary-color: #253334;
+  --secondary-color: #7C9A92;
+  --icon-active-color: #69B09C;
+  --text-primary-color: #FFFFFF;
+  --text-secondary-color: #000000;
+  --text-secondary-color-opacity: rgba(255, 255, 255, .5);
+  --primary-border-radius: 10px;
+  --secondary-border-radius: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Alegreya Sans', sans-serif;
+  font-weight: 400;
+  background-color: var(--primary-color);
+  color: var(--text-primary-color);
+}
