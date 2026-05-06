@@ -1,12 +1,12 @@
-@import "fonts.css";
+@import 'fonts.css';
 
 :root {
   --primary-color: #253334;
-  --secondary-color: #7C9A92;
-  --icon-active-color: #69B09C;
-  --text-primary-color: #FFFFFF;
+  --secondary-color: #7c9a92;
+  --icon-active-color: #69b09c;
+  --text-primary-color: #ffffff;
   --text-secondary-color: #000000;
-  --text-secondary-color-opacity: rgba(255, 255, 255, .5);
+  --text-secondary-color-opacity: rgba(255, 255, 255, 0.5);
   --primary-border-radius: 10px;
   --secondary-border-radius: 20px;
 }
@@ -24,4 +24,9 @@ body {
   font-weight: 400;
   background-color: var(--primary-color);
   color: var(--text-primary-color);
+}
+
+.container {
+  max-width: 1170px;
+  margin: 0 auto;
 }

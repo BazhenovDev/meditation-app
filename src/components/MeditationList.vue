@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useMeditations } from '@/stores/meditations.store.ts'
 import { computed, onMounted } from 'vue'
-import PlayIcon from '@/components/Icons/PlayIcon.vue'
 import Button from '@/components/Button.vue'
 import type { Meditation } from '@/interfaces/meditations.interface.ts'
+import MiniIcons from '@/components/Icons/MiniIcons.vue'
 
 const meditationsStore = useMeditations()
 
@@ -27,7 +27,7 @@ const meditations = computed<Meditation[] | []>(() => {
         <Button type="small">
           <span class="meditation-card__button-content">
             <span class="meditation-card__button-text">Начать</span>
-            <PlayIcon :size="13" color="white" />
+            <MiniIcons :size="13" color="white" :type="'play'" />
           </span>
         </Button>
         <p class="meditation-card__duration">{{ meditation.duration_min }} мин</p>
@@ -44,6 +44,7 @@ const meditations = computed<Meditation[] | []>(() => {
   gap: 24px 22px;
   grid-template-columns: repeat(auto-fill, minmax(200px, 339px));
   grid-template-rows: repeat(auto-fill, 170px);
+  justify-content: end;
 }
 
 .meditation-card {
