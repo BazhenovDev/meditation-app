@@ -1,17 +1,25 @@
 <script setup lang="ts">
-import { states } from '@/constants/states.constants'
+import { STATE_TYPE, states } from '@/constants/states.constants'
 import StatesIcons from './Icons/StatesIcons.vue'
+import { useAuthStore } from '@/stores/auth.store.ts'
+import { useMeditations } from '@/stores/meditations.store.ts'
+const authStore = useAuthStore()
+const meditationStore = useMeditations()
+
+async function setState(type: STATE_TYPE): Promise<void> {
+  await meditationStore.setState(type);
+}
 </script>
 <template>
   <section class="profile">
     <div class="profile__photo">
       <img src="@/assets/images/photo.jpg" alt="Фотография пользователя" />
     </div>
-    <h3 class="profile__title">Добро пожаловать, Золик!</h3>
+    <h3 class="profile__title">Добро пожаловать, {{ authStore.getUserInfo()?.username }}!</h3>
     <p class="profile__question">Как вы сегодня себя чувствуете?</p>
     <div class="profile__actions">
       <div class="profile__action" v-for="state in states" :key="state.id">
-        <button class="profile__button">
+        <button class="profile__button" :class="{'active': state.state === meditationStore.getState()}" @click.prevent="setState(state.state)">
           <StatesIcons :type="state.icon" />
         </button>
         <span class="profile__state">{{ state.title }}</span>
@@ -77,7 +85,8 @@ import StatesIcons from './Icons/StatesIcons.vue'
   background-color: rgba(255, 255, 255, 0.9);
 }
 
-.profile__button:hover {
+.profile__button:hover,
+.profile__button.active {
   background-color: var(--icon-active-color);
 }
 

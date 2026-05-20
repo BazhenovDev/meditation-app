@@ -1,20 +1,20 @@
 @font-face {
   font-family: 'Alegreya Sans';
-  src: url(../fonts/AlegreyaSans-Regular.ttf);
+  src: url("../fonts/AlegreyaSans-Regular.ttf");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Alegreya Sans';
-  src: url(../fonts/AlegreyaSans-Medium.ttf);
+  src: url("../fonts/AlegreyaSans-Medium.ttf");
   font-weight: 500;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Alegreya Sans';
-  src: url(../fonts/AlegreyaSans-Bold.ttf);
+  src: url("../fonts/AlegreyaSans-Bold.ttf");
   font-weight: 700;
   font-display: swap;
 }

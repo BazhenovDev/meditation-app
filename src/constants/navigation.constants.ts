@@ -8,7 +8,7 @@ export const navigation: NavigationInterface[] = [
       size: 24,
       type: 'meditation',
     },
-    path: '/main/meditation',
+    path: '/main',
   },
   {
     title: 'Статистика',

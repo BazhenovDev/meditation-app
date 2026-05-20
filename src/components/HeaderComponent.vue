@@ -3,6 +3,8 @@ import { RouterLink } from 'vue-router'
 import MeditationIcon from './Icons/MeditationIcon.vue'
 import MiniIcons from './Icons/MiniIcons.vue'
 import { navigation } from '@/constants/navigation.constants'
+import { useAuthStore } from '@/stores/auth.store.ts'
+
 </script>
 <template>
   <header class="header">
@@ -13,7 +15,11 @@ import { navigation } from '@/constants/navigation.constants'
       <nav class="nav">
         <ul class="nav__list">
           <li class="nav__item" v-for="item in navigation" :key="item.id">
-            <RouterLink exact-active-class="active" :to="item.path" class="nav__link">
+            <RouterLink
+              exact-active-class="active"
+              :to="item.path"
+              class="nav__link"
+            >
               <MiniIcons :type="item.icon.type" :size="item.icon.size" />
               <span class="nav__text">{{ item.title }}</span>
             </RouterLink>
