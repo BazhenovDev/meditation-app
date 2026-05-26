@@ -1,5 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore } from '@/stores/auth.store.ts'
+import {createRouter, createWebHistory} from 'vue-router'
+import {useAuthStore} from '@/stores/auth.store.ts'
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -8,22 +8,22 @@ export const router = createRouter({
       path: '/main',
       component: () => import('./views/MainView.vue'),
       children: [
-        { path: '', name: 'main', component: () => import('./views/MeditationView.vue') },
-        { path: 'statistics', component: () => import('./views/StatisticsView.vue') },
+        {path: '', name: 'main', component: () => import('./views/MeditationView.vue')},
+        {path: 'statistics', component: () => import('./views/StatisticsView.vue')},
+        {path: 'timer', name: 'timer', component: () => import('./views/TimerView.vue')},
       ],
     },
     {
       path: '/',
       component: () => import('./views/AuthView.vue'),
       children: [
-        { path: '', name: 'welcome', component: () => import('./views/WelcomeView.vue') },
-        { path: 'login', name: 'login', component: () => import('./views/LoginView.vue') },
-        { path: 'register', name: 'register', component: () => import('./views/SignupView.vue') },
+        {path: '', name: 'welcome', component: () => import('./views/WelcomeView.vue')},
+        {path: 'login', name: 'login', component: () => import('./views/LoginView.vue')},
+        {path: 'register', name: 'register', component: () => import('./views/SignupView.vue')},
       ],
     },
   ],
 })
-
 
 
 router.beforeEach((to) => {

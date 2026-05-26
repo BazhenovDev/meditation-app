@@ -6,8 +6,8 @@ import { useMeditations } from '@/stores/meditations.store.ts'
 const authStore = useAuthStore()
 const meditationStore = useMeditations()
 
-async function setState(type: STATE_TYPE): Promise<void> {
-  await meditationStore.setState(type);
+async function setState(type: STATE_TYPE, value: number): Promise<void> {
+  await meditationStore.setState(type, value);
 }
 </script>
 <template>
@@ -19,7 +19,7 @@ async function setState(type: STATE_TYPE): Promise<void> {
     <p class="profile__question">Как вы сегодня себя чувствуете?</p>
     <div class="profile__actions">
       <div class="profile__action" v-for="state in states" :key="state.id">
-        <button class="profile__button" :class="{'active': state.state === meditationStore.getState()}" @click.prevent="setState(state.state)">
+        <button class="profile__button" :class="{'active': state.state === meditationStore.getState()}" @click.prevent="setState(state.state, 1)">
           <StatesIcons :type="state.icon" />
         </button>
         <span class="profile__state">{{ state.title }}</span>

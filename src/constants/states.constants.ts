@@ -5,6 +5,7 @@ export enum STATE_TYPE {
   RELAX = 'feeling_relax',
   FOCUS = 'feeling_focus',
   ANXIETY = 'feeling_anxiety',
+  MINUTES = 'duration_min'
 }
 
 

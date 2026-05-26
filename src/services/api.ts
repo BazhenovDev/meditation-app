@@ -5,7 +5,7 @@ export const BASE_API = {
   meditations: 'meditations',
   login: 'auth/login',
   register: 'auth/register',
-  setState: 'stats',
+  stats: 'stats',
 }
 
 export function api() {

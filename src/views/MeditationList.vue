@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { useMeditations } from '@/stores/meditations.store.ts'
-import { computed, onMounted } from 'vue'
+import { useMeditations } from '@/stores/meditations.store.js'
+import {computed, onMounted} from 'vue'
 import Button from '@/components/Button.vue'
-import type { Meditation } from '@/interfaces/meditations.interface.ts'
+import type { Meditation } from '@/interfaces/meditations.interface.js'
 import MiniIcons from '@/components/Icons/MiniIcons.vue'
+import {useRouter} from "vue-router";
 
 const meditationsStore = useMeditations()
+const router = useRouter();
 
 onMounted(() => {
   meditationsStore.getMeditations()
@@ -14,6 +16,11 @@ onMounted(() => {
 const meditations = computed<Meditation[] | []>(() => {
   return meditationsStore.meditations?.data.meditations ?? []
 })
+
+function goToMeditations(meditation: Meditation) {
+  meditationsStore.setCurrentMeditation(meditation);
+  router.push({name: 'timer'})
+}
 </script>
 
 <template>
@@ -24,7 +31,7 @@ const meditations = computed<Meditation[] | []>(() => {
         {{ meditation.description }}
       </p>
       <div class="meditation-card__actions">
-        <Button type="small">
+        <Button type="small" @click="goToMeditations(meditation)">
           <span class="meditation-card__button-content">
             <span class="meditation-card__button-text">Начать</span>
             <MiniIcons :size="13" color="white" :type="'play'" />
